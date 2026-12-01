@@ -1,100 +1,86 @@
-# PR/issue cleanup → next release (v0.144.0)
+# PR/issue cleanup → next release (v0.145.0)
 
-Snapshot: 2026-11-21 (updated same day, evening). 67 open PRs, 357 open issues. Last release v0.143.0 (2026-10-30).
+Snapshot: 2026-12-01. 53 open PRs (was 67), 339 open issues (was 357). Last release v0.144.0 (2026-11-30).
+Previous plan (v0.144.0 cleanup, as of 2026-11-23) is in `git notes --ref=specs show 9a830f1f`.
 
-Goal: shrink the PR queue to things that are actually alive, merge what's ready, and cut a release.
+Goal: finish the v0.144.0 leftovers (devkitman security bump first), merge the ready external PRs, close what's dead, cut v0.145.0.
 
-## Already on main since v0.143.0 (15 commits)
+## Done in v0.144.0 (82 commits since v0.143.0)
 
-- feat: clearer, grouped help output with prose and examples ([#2702](https://github.com/jbangdev/jbang/pull/2702))
-- feat: add `jbang skill` command to install agent skills ([#2692](https://github.com/jbangdev/jbang/pull/2692))
-- feat: let aesh built-in `--aesh-*` commands work with their arguments
-- fix: only force colors in the bash launcher when stdout is a terminal ([#2703](https://github.com/jbangdev/jbang/pull/2703))
-- fix: make `app setup --java/--no-java` usable as flags ([#2701](https://github.com/jbangdev/jbang/pull/2701))
-- fix: honour attached value for `-d` and reject invalid ones ([#2700](https://github.com/jbangdev/jbang/pull/2700))
-- fix: avoid duplicated valid values in `--source-type` help ([#2694](https://github.com/jbangdev/jbang/pull/2694))
-- fix: align genadoc.java aesh version and add `--format` option ([#2699](https://github.com/jbangdev/jbang/pull/2699))
-- build: aesh / readline-api 3.18.1 ([#2693](https://github.com/jbangdev/jbang/pull/2693))
-- refactor/test: validateArguments() hook ([#2695](https://github.com/jbangdev/jbang/pull/2695)), checkedRun harness ([#2696](https://github.com/jbangdev/jbang/pull/2696)), color test isolation ([#2711](https://github.com/jbangdev/jbang/pull/2711)), spotless for gradle files ([#2708](https://github.com/jbangdev/jbang/pull/2708))
+- Phase 1 fully merged: [#2709](https://github.com/jbangdev/jbang/pull/2709), [#2623](https://github.com/jbangdev/jbang/pull/2623), [#2616](https://github.com/jbangdev/jbang/pull/2616), [#2620](https://github.com/jbangdev/jbang/pull/2620), [#2715](https://github.com/jbangdev/jbang/pull/2715), renovate [#2688](https://github.com/jbangdev/jbang/pull/2688)/[#2689](https://github.com/jbangdev/jbang/pull/2689)
+- External merged: [#2718](https://github.com/jbangdev/jbang/pull/2718) (security, temp constraint), [#2658](https://github.com/jbangdev/jbang/pull/2658), [#2697](https://github.com/jbangdev/jbang/pull/2697), [#2634](https://github.com/jbangdev/jbang/pull/2634), [#2460](https://github.com/jbangdev/jbang/pull/2460), [#2615](https://github.com/jbangdev/jbang/pull/2615)
+- Own merged: [#2723](https://github.com/jbangdev/jbang/pull/2723) (Gson final fields), [#2729](https://github.com/jbangdev/jbang/pull/2729) (Content-Length), [#2725](https://github.com/jbangdev/jbang/pull/2725) (PR-builds app token), [#2528](https://github.com/jbangdev/jbang/pull/2528) (//JAVA constraints), [#2750](https://github.com/jbangdev/jbang/pull/2750), [#2770](https://github.com/jbangdev/jbang/pull/2770) (~/.jbang-netrc), [#2773](https://github.com/jbangdev/jbang/pull/2773) (Maven mirrors), [#2778](https://github.com/jbangdev/jbang/pull/2778), [#2784](https://github.com/jbangdev/jbang/pull/2784) (gson 2.15.0), plus CI hardening against Maven Central 429s ([#2739](https://github.com/jbangdev/jbang/pull/2739), [#2743](https://github.com/jbangdev/jbang/pull/2743), [#2752](https://github.com/jbangdev/jbang/pull/2752), [#2771](https://github.com/jbangdev/jbang/pull/2771)) and actions.lock ([#2744](https://github.com/jbangdev/jbang/pull/2744), [#2747](https://github.com/jbangdev/jbang/pull/2747))
+- Closed: [#2613](https://github.com/jbangdev/jbang/pull/2613), [#2713](https://github.com/jbangdev/jbang/pull/2713)/[#2724](https://github.com/jbangdev/jbang/pull/2724), [#2716](https://github.com/jbangdev/jbang/pull/2716) (//VARS), [#2650](https://github.com/jbangdev/jbang/pull/2650), [#2625](https://github.com/jbangdev/jbang/pull/2625) (superseded by `jbang skill`), [#2494](https://github.com/jbangdev/jbang/pull/2494), [#2655](https://github.com/jbangdev/jbang/pull/2655), [#2691](https://github.com/jbangdev/jbang/pull/2691)
+- Issues closed: [#300](https://github.com/jbangdev/jbang/issues/300), [#2671](https://github.com/jbangdev/jbang/issues/2671), [#2704](https://github.com/jbangdev/jbang/issues/2704), [#2727](https://github.com/jbangdev/jbang/issues/2727)
+- Infra: PR builds publish again (GitHub App `jbang-pr-builds-bot`, old PAT deleted); JDK 8 ITs via setup-java; main CI green
 
-## Phase 1 — merge what's ready
+## Phase 1 — finish v0.144.0 leftovers (do first)
 
-| PR | What | Status | Action |
-|---|---|---|---|
-| [#2709](https://github.com/jbangdev/jbang/pull/2709) | fix: separate merged fatjar service providers (fixes [#2704](https://github.com/jbangdev/jbang/issues/2704)) | approved, mergeable, green; **verified**: no-newline test fails without fix (`Impl1Impl2`), passes with it | [x] merged 660949d3 (squash); [#2704](https://github.com/jbangdev/jbang/issues/2704) closed; all-contributors PR [#2719](https://github.com/jbangdev/jbang/pull/2719) |
-| [#2623](https://github.com/jbangdev/jbang/pull/2623) | fix: `jbang build --native` from existing/pre-built jar | approved, mergeable, green (but 45 behind main, CI from Jul). mkdirs is on jbang's *build cache* dir (same as `compileDir.mkdirs()` does implicitly for source builds), not user output — `--force` convention n/a; `export native` still enforces `--force`. Nit: prefer `Files.createDirectories()` over `toFile().mkdirs()` (silently ignores failure) | [x] merged 3d1f7314 (squash) after update-branch + green CI; quintesse review all resolved; all-contributors PR [#2720](https://github.com/jbangdev/jbang/pull/2720) |
-| [#2620](https://github.com/jbangdev/jbang/pull/2620) | feat: prefer relative symbolic links | approved, but **doesn't fix [#2573](https://github.com/jbangdev/jbang/issues/2573)**: JDK links are created by devkitman `FileUtils.createLink`, jbang `Util.createLink` only used by `edit --sandbox` (targets outside → stay absolute). Docs overclaim. | [~] commented (Max); fix belongs in devkitman, then jbang delegates |
-| [#2688](https://github.com/jbangdev/jbang/pull/2688) | chore(deps): actions/checkout digest | renovate | [x] merged 0b8ce756 (v5.0.1→v5.1.0, verified tag) |
-| [#2689](https://github.com/jbangdev/jbang/pull/2689) | chore(deps): actions/download-artifact digest | renovate | [x] merged 0853b1b2 (v8.0.1→v8.0.2, verified tag) |
-| [#2715](https://github.com/jbangdev/jbang/pull/2715) | build: tests on latest GA + EA JDK (ours) + JDK 8 via setup-java | [x] merged b6c4ce75 (by Max). One Java 8 IT rerun needed: Maven Central "Could not read artifact descriptor" one-off flake |
-| [#2616](https://github.com/jbangdev/jbang/pull/2616) | fix: honor JBANG_USE_NATIVE when updating | approved (quintesse, max). Conflict in App.java (trivial: constant rename vs blank line) resolved + pushed 9a4373cb; TestApp + bash script tests green locally. Native zip names verified vs release assets. Follow-up: JBANG_USE_NATIVE on platforms w/o native build (linux-aarch64, mac-x64) fails download instead of falling back to jbang.zip like the launcher | [~] pushed 75a033a6 (bash launcher applies .exe.new on Git Bash; cmd uses move /y so update not lost) + test; asked arnabnandy7 + quintesse to confirm ([comment](https://github.com/jbangdev/jbang/pull/2616#issuecomment-7063618189)); merge once they OK + CI green |
+- [ ] **devkitman security bump**: [jbang-devkitman#116](https://github.com/jbangdev/jbang-devkitman/pull/116) (httpclient5 5.6.4) merged 2026-11-30 but **not released** (latest v0.4.12, 1 commit ahead). jbang still on devkitman `0.4.9` + temporary `httpclient5-cache` `constraints {}` from [#2718](https://github.com/jbangdev/jbang/pull/2718).
+  → release devkitman 0.4.13 → bump `devkitmanVersion` in `build.gradle` (also picks up 0.4.10–0.4.12: invalid JDK folder fix, `getAvailableJdk()`) → drop the `constraints {}` block
+- [ ] [jbang-devkitman#117](https://github.com/jbangdev/jbang-devkitman/issues/117): verify JDK download sha256/size via foojay `pkg_info_uri`, discard + retry corrupt cached archives (repro: [gist](https://gist.github.com/maxandersen/9bfa42d2dc340bc0fcd317fa961c0df6))
+- [ ] flaky IT `RunIT.shouldRunMultipleFilesUsingRemoteAlias`: still reads the `test` catalog live from `raw.githubusercontent.com/jbangdev/jbang/main/itests/` → local catalog / WireMock
+- [ ] flaky IT `RunKotlinIT.shouldRunKotlin`: re-check recent failure rate
+- [ ] (optional) unit tests still resolve real artifacts from Maven Central (only cached now): mirror Central to a local fixture repo so they can't hit 429s at all
 
-## Phase 2 — review incoming contributions
+## Phase 2 — external PRs
+
+Ready to review / merge (green):
 
 | PR | What | Notes | Decision |
 |---|---|---|---|
-| [#2718](https://github.com/jbangdev/jbang/pull/2718) | fix: upgrade vulnerable jsoup and HTTP deps | **security**. jsoup CVEs (CVE-2026-75140, -71497) not reachable in jbang (only HTML parser used); httpclient5/httpcore5 CVEs (CVE-2026-40542, -64607, -54399, -54428) are real, fixed via a temporary constraint to httpclient5-cache 5.6.4 | [x] approved + merged 107ac040 (squash). Proper fix: [jbang-devkitman#116](https://github.com/jbangdev/jbang-devkitman/pull/116) → release devkitman → bump `devkitmanVersion` and drop the `constraints {}` block |
-| [#2717](https://github.com/jbangdev/jbang/pull/2717) / [#2613](https://github.com/jbangdev/jbang/pull/2613) | avoid misleading update messages ([#2609](https://github.com/jbangdev/jbang/issues/2609)) | picked #2717 (complete + tests); #2613 symptom-only | [~] #2613 closed as superseded; #2717 changes requested: add `version --update --force` (needed for #2616 jar→native switch / repair), offline fallback for unmanaged, docs in installation.adoc; nits: public test hooks. Rebase after #2616 |
-| [#2716](https://github.com/jbangdev/jbang/pull/2716) | feat: `//VARS` and `//PROPS` directives | 1 failing check; new directive = needs design OK + docs | [ ] |
-| [#2713](https://github.com/jbangdev/jbang/pull/2713) | fix: deserialize catalog refs without mutating final fields ([#2671](https://github.com/jbangdev/jbang/issues/2671)) | macOS native failure was artifact-upload ETIMEDOUT (rerun green). Found same Java 26 final-field bug in `IntegrationInput`/`IntegrationResult` (reproduced on JDK 26.0.1: warning with jbang on 21 running `//JAVA 26+` integration script; hard `Issue running postBuild()` failure with `--illegal-final-field-mutation=deny`). Gson won't fix upstream (google/gson#2991). Compared JsonFields+deserializers ([#2724](https://github.com/jbangdev/jbang/pull/2724)) vs private fields + `name()` accessors ([#2723](https://github.com/jbangdev/jbang/pull/2723)), both co-authored with UgurcanGursen | [x] [#2723](https://github.com/jbangdev/jbang/pull/2723) merged 52d3ff34 (accessors + kebab-case FieldNamingPolicy for catalog JSON + `TestGsonFinalFields`; catalog output byte-identical); #2713/#2724 closed; #2671 closed |
-| [#2697](https://github.com/jbangdev/jbang/pull/2697) | docs: identify JBang apps in VisualVM | docs only | [ ] |
-| [#2677](https://github.com/jbangdev/jbang/pull/2677) / [#2678](https://github.com/jbangdev/jbang/pull/2678) | fix: BOM deps / exclusions in generated POM for Quarkus native | related, review together | [ ] |
-| [#2650](https://github.com/jbangdev/jbang/pull/2650) | fix: pass system properties to native images | mergeable | [ ] |
-| [#2643](https://github.com/jbangdev/jbang/pull/2643) | feat: `jbang.source` and `jbang.dir` | mergeable | [ ] |
-| [#2658](https://github.com/jbangdev/jbang/pull/2658) | fix: wrapper file timestamps current time instead of 1980 ([#300](https://github.com/jbangdev/jbang/issues/300)) | still reproducible with v0.143.0 (all wrapper files 1980-02-01); PR verified e2e. Pushed dcd3cf62 (merge main) + 010849c5 (best-effort `touch()` w/ verboseMsg, so wrapper install can't fail on FS that rejects mtime). Attempt 1 failed only on JDK 8 download (infra, see below) | [x] merged 84e70cb7 (squash) after green rerun; #300 closed; all-contributors PR [#2728](https://github.com/jbangdev/jbang/pull/2728) |
-| [#2634](https://github.com/jbangdev/jbang/pull/2634) | fix: honor //JAVA version in `edit --sandbox` gradle | mergeable | [ ] |
-| [#2629](https://github.com/jbangdev/jbang/pull/2629) | fix: deps search hanging on Windows | mergeable | [ ] |
-| [#2460](https://github.com/jbangdev/jbang/pull/2460) | fix: double searchPath call, full editor path on Windows | mergeable | [ ] |
-| [#2598](https://github.com/jbangdev/jbang/pull/2598) | fix: package native binaries with Homebrew ([#2548](https://github.com/jbangdev/jbang/issues/2548)) | mergeable | [ ] |
-| [#2626](https://github.com/jbangdev/jbang/pull/2626) | docs: installing jbang as a native binary | mergeable | [ ] |
-| [#2625](https://github.com/jbangdev/jbang/pull/2625) | docs: add a jbang agent skill | likely superseded by [#2692](https://github.com/jbangdev/jbang/pull/2692) (`jbang skill`) → close? | [ ] |
-| [#2494](https://github.com/jbangdev/jbang/pull/2494) | chore(deps): asciidoctor gradle plugin v4 | renovate, since May | [ ] |
-| [#2675](https://github.com/jbangdev/jbang/pull/2675) | fix: reuse cached catalogs when refresh can't connect | CHANGES_REQUESTED since Oct | [ ] ping or close |
-| [#2668](https://github.com/jbangdev/jbang/pull/2668) | feat: info source-jar / source-path | CHANGES_REQUESTED + conflicting | [ ] ping or close |
-| [#2450](https://github.com/jbangdev/jbang/pull/2450), [#2449](https://github.com/jbangdev/jbang/pull/2449) | Windows USERPROFILE / cache clear deletes deps | CHANGES_REQUESTED + conflicting since spring | [ ] ping or close |
+| [#2629](https://github.com/jbangdev/jbang/pull/2629) | fix: deps search hanging on Windows (stdout capture) | mergeable, green | [ ] |
+| [#2643](https://github.com/jbangdev/jbang/pull/2643) | feat: `jbang.source` and `jbang.dir` | mergeable, green; new system properties → docs? | [ ] |
+| [#2677](https://github.com/jbangdev/jbang/pull/2677) / [#2678](https://github.com/jbangdev/jbang/pull/2678) | fix: BOM deps / exclusions in generated POM for Quarkus native | green, review together | [ ] |
+| [#2626](https://github.com/jbangdev/jbang/pull/2626) | docs: installing jbang as a native binary | green | [ ] |
+| [#2618](https://github.com/jbangdev/jbang/pull/2618) | feat: selective verbose categories | green, needs design OK + docs | [ ] |
+| [#2633](https://github.com/jbangdev/jbang/pull/2633) | feat: `app install` fetches fresh resources by default | green, behaviour change | [ ] |
+| [#2580](https://github.com/jbangdev/jbang/pull/2580) | Sharing JBang installation | green, needs design review | [ ] |
+| [#2667](https://github.com/jbangdev/jbang/pull/2667) | docs: two class names that moved/were removed | green, docs only | [ ] |
 
-Infra found along the way:
-- [x] PR builds broken since 2026-09-22: `PR_BUILDS_TOKEN` PAT (set 2026-08-23) expired → `publish-pr-build` / `cleanup-pr-builds` failed with `Bad credentials`, no PR builds published since. Replaced with org GitHub App `jbang-pr-builds-bot` (Contents rw on `jbang-pr-builds` only, no webhook); `vars.PR_BUILDS_APP_CLIENT_ID` + `secrets.PR_BUILDS_APP_KEY` set; workflows switched in [#2725](https://github.com/jbangdev/jbang/pull/2725) (merged 6ce2f933); cleanup verified green with app token; old `PR_BUILDS_TOKEN` secret deleted. Key copy in Max's password manager.
-- [x] confirm `publish-pr-build` publishes with the app token: [#2715](https://github.com/jbangdev/jbang/pull/2715) ci-build attempt 3 green → publish-pr-build run 44966700266 succeeded ("Get token for jbang-pr-builds" ok) → release `pr-2715` in jbang-pr-builds updated 2026-11-22T00:27Z
-- [ ] devkitman: merge + release [jbang-devkitman#116](https://github.com/jbangdev/jbang-devkitman/pull/116) (httpclient5 5.6.4, green), then bump `devkitmanVersion` in jbang and drop the httpclient5-cache `constraints {}` from #2718
-- [ ] flaky IT: `RunIT.shouldRunMultipleFilesUsingRemoteAlias` reads the `test` catalog live from `raw.githubusercontent.com/jbangdev/jbang/main/itests/` (failed once on #2715 attempt 2 with empty output, passed on rerun + locally) → use a local catalog / WireMock. Also recurring flake: `RunKotlinIT.shouldRunKotlin` (4 recent failures)
-- [x] **ubuntu-26.04 has no JDK 8** (fixed by #2715 merge; reruns of old runs still use the old workflow). Root cause of the bad download: file is not gzip at all (`Input is not in the .gz format`), not truncated, so #2729 can't catch it; first IT class caches it, all others reuse it (29 failures). Likely HTML from foojay /redirect (unconfirmed). Belongs to devkitman#117 checksum. → `integration-tests (8, ubuntu-latest)` downloads it from foojay at setup and intermittently gets a corrupt gzip (3/8 recent runs, all IT classes `initializationError`). Fix: setup-java for java 8 in [#2715](https://github.com/jbangdev/jbang/pull/2715) (0ca2fb37)
-- [ ] corrupt JDK download poisons cache (reproduced: corrupt body stays cached, reused w/o request for 12h, then kept via 304; truncated transfer accepted as success; only `--fresh`/`cache clear` recovers). Issues: [jbang-devkitman#117](https://github.com/jbangdev/jbang-devkitman/issues/117) (sha256/size verify via foojay `pkg_info_uri`, discard+retry via RemoteAccessProvider) and [jbang#2727](https://github.com/jbangdev/jbang/issues/2727) (NetUtil: reject Content-Length mismatch, don't cache). Repro test saved at /tmp/ReproCorruptJdkDownloadTest.java ([gist](https://gist.github.com/maxandersen/9bfa42d2dc340bc0fcd317fa961c0df6), linked on both issues)
-  - [~] jbang side: [#2729](https://github.com/jbangdev/jbang/pull/2729) rejects Content-Length mismatch (WireMock tests, troubleshooting docs). Review rounds: exact `chunked` match; copy loop instead of `transferFrom` (swallowed mid-stream errors); delete partial uncached file; robust raw-socket fixture (+@Timeout); only delete target if opened. 5 commits (head 8c9f2dbf), 17 TestUtilDownloads tests, full suite 1012/0 failures; all 4 CodeRabbit threads replied + resolved. Needs reviewer + green CI (JDK 8 IT flake until #2715). Decided **not** to wrap/subclass `FoojayJdkInstaller` for an error hint in jbang — hint + checksum + discard/retry belong in devkitman#117
-- [ ] jbang declares gson 2.13.2 but 2.14.0 resolves transitively → bump direct dep
+Waiting on author:
 
-Conflicting external PRs needing a rebase or a close: [#2691](https://github.com/jbangdev/jbang/pull/2691), [#2667](https://github.com/jbangdev/jbang/pull/2667), [#2660](https://github.com/jbangdev/jbang/pull/2660), [#2633](https://github.com/jbangdev/jbang/pull/2633), [#2618](https://github.com/jbangdev/jbang/pull/2618), [#2615](https://github.com/jbangdev/jbang/pull/2615), [#2580](https://github.com/jbangdev/jbang/pull/2580).
-wfouche drafts: [#2666](https://github.com/jbangdev/jbang/pull/2666) (upx), [#2655](https://github.com/jbangdev/jbang/pull/2655) (superseded by [#2708](https://github.com/jbangdev/jbang/pull/2708)?), [#2653](https://github.com/jbangdev/jbang/pull/2653)/[#2654](https://github.com/jbangdev/jbang/pull/2654) (Gradle 9.7.1).
+| PR | What | Status | Decision |
+|---|---|---|---|
+| [#2717](https://github.com/jbangdev/jbang/pull/2717) | fix: misleading update messages ([#2609](https://github.com/jbangdev/jbang/issues/2609)) | author added `--force` + offline fallback (2026-11-25); Max requested 2 small CodeRabbit fixes 2026-11-28 | [ ] merge once fixed, close #2609 |
+| [#2598](https://github.com/jbangdev/jbang/pull/2598) | fix: package native binaries with Homebrew ([#2548](https://github.com/jbangdev/jbang/issues/2548)) | conflicting, untouched since 2026-07-15 | [ ] ping for rebase |
+| [#2660](https://github.com/jbangdev/jbang/pull/2660) | fix: resolve native binaries from local jbang directories | conflicting since 2026-09-21 | [ ] ping or close |
+| [#2675](https://github.com/jbangdev/jbang/pull/2675) | fix: reuse cached catalogs when refresh can't connect | CHANGES_REQUESTED + conflicting since 2026-10-12 | [ ] ping or close |
+| [#2668](https://github.com/jbangdev/jbang/pull/2668) | feat: info source-jar / source-path | CHANGES_REQUESTED since 2026-10 | [ ] ping or close |
+| [#2449](https://github.com/jbangdev/jbang/pull/2449), [#2450](https://github.com/jbangdev/jbang/pull/2450) | cache clear deletes deps / Windows USERPROFILE | CHANGES_REQUESTED + conflicting since spring | [ ] close (offer to reopen) |
+
+wfouche drafts: [#2653](https://github.com/jbangdev/jbang/pull/2653)/[#2654](https://github.com/jbangdev/jbang/pull/2654) (Gradle 9.7.1, green), [#2666](https://github.com/jbangdev/jbang/pull/2666) (upx, green) — ask whether to un-draft.
 
 ## Phase 3 — own PRs (maxandersen)
 
 Keep / finish:
-- [ ] [#2657](https://github.com/jbangdev/jbang/pull/2657) build file as JBang dependency — mergeable, needs reviewer
-- [ ] [#2640](https://github.com/jbangdev/jbang/pull/2640) verify SHA-256 of downloaded JBang archive — mergeable, needs reviewer
-- [ ] [#2479](https://github.com/jbangdev/jbang/pull/2479) warn when --sources/--files used with executable archives — 3 failing checks
+- [ ] [#2640](https://github.com/jbangdev/jbang/pull/2640) verify SHA-256 of downloaded JBang archive — mergeable, green, needs reviewer
+- [ ] [#2657](https://github.com/jbangdev/jbang/pull/2657) build file as JBang dependency — green, needs reviewer
+- [ ] [#2479](https://github.com/jbangdev/jbang/pull/2479) warn when --sources/--files used with executable archives — mergeable, CI failing
 
-Decide keep vs close (drafts / conflicting / stale):
-- [#2674](https://github.com/jbangdev/jbang/pull/2674) crema spike, [#2662](https://github.com/jbangdev/jbang/pull/2662) modular jars, [#2646](https://github.com/jbangdev/jbang/pull/2646) template {basename}, [#2599](https://github.com/jbangdev/jbang/pull/2599) jandex 3.6, [#2566](https://github.com/jbangdev/jbang/pull/2566) JReleaser PR builds,
-  [#2531](https://github.com/jbangdev/jbang/pull/2531) config tab-completion, [#2528](https://github.com/jbangdev/jbang/pull/2528) RequestedVersionComparator typo (small, real bug!), [#2522](https://github.com/jbangdev/jbang/pull/2522) lock/digest,
-  [#2503](https://github.com/jbangdev/jbang/pull/2503) `jbang docs`, [#2501](https://github.com/jbangdev/jbang/pull/2501) Allure 3, [#2467](https://github.com/jbangdev/jbang/pull/2467) native-aware wrapper, [#2437](https://github.com/jbangdev/jbang/pull/2437) missing template files,
-  [#2388](https://github.com/jbangdev/jbang/pull/2388) scala (8 failing), [#2326](https://github.com/jbangdev/jbang/pull/2326) errorprone (12 failing), [#2254](https://github.com/jbangdev/jbang/pull/2254) print commands, [#2153](https://github.com/jbangdev/jbang/pull/2153) resource refs,
-  [#1888](https://github.com/jbangdev/jbang/pull/1888) progress bar POC, [#1839](https://github.com/jbangdev/jbang/pull/1839) remote file args in compiler args
+Decide keep vs close:
+- green drafts: [#2662](https://github.com/jbangdev/jbang/pull/2662) modular jars, [#2531](https://github.com/jbangdev/jbang/pull/2531) config tab-completion, [#2254](https://github.com/jbangdev/jbang/pull/2254) print commands
+- failing / conflicting: [#2674](https://github.com/jbangdev/jbang/pull/2674) crema spike, [#2646](https://github.com/jbangdev/jbang/pull/2646) template {basename}, [#2599](https://github.com/jbangdev/jbang/pull/2599) jandex 3.6, [#2467](https://github.com/jbangdev/jbang/pull/2467) native-aware wrapper, [#2437](https://github.com/jbangdev/jbang/pull/2437) missing template files, [#2388](https://github.com/jbangdev/jbang/pull/2388) scala, [#2326](https://github.com/jbangdev/jbang/pull/2326) errorprone, [#2153](https://github.com/jbangdev/jbang/pull/2153) resource refs
+- no CI / old: [#2566](https://github.com/jbangdev/jbang/pull/2566) JReleaser PR builds, [#2522](https://github.com/jbangdev/jbang/pull/2522) lock/digest, [#2503](https://github.com/jbangdev/jbang/pull/2503) `jbang docs`, [#1888](https://github.com/jbangdev/jbang/pull/1888) progress bar POC, [#1839](https://github.com/jbangdev/jbang/pull/1839) remote file args
+- [#2501](https://github.com/jbangdev/jbang/pull/2501) Allure 3 — CI pending, re-check
 
 ## Phase 4 — quintesse's old PRs
 
-Ask quintesse to keep or close: [#2656](https://github.com/jbangdev/jbang/pull/2656) (same-version JDKs, conflicting), [#2247](https://github.com/jbangdev/jbang/pull/2247), [#1913](https://github.com/jbangdev/jbang/pull/1913), [#1634](https://github.com/jbangdev/jbang/pull/1634), [#1508](https://github.com/jbangdev/jbang/pull/1508), [#1313](https://github.com/jbangdev/jbang/pull/1313).
+- [ ] Ask quintesse to keep or close: [#2656](https://github.com/jbangdev/jbang/pull/2656) (same-version JDKs, conflicting, green), [#2247](https://github.com/jbangdev/jbang/pull/2247), [#1913](https://github.com/jbangdev/jbang/pull/1913), [#1634](https://github.com/jbangdev/jbang/pull/1634), [#1508](https://github.com/jbangdev/jbang/pull/1508), [#1313](https://github.com/jbangdev/jbang/pull/1313) — all conflicting
 
 ## Phase 5 — issues (not blocking the release)
 
-- 357 open: 92 `ideas`, 58 `bug`; 129 date from 2020–21.
-- Only 1 opened / 1 closed in the last 2 weeks.
-- [ ] Close issues fixed by merged PRs (e.g. [#2704](https://github.com/jbangdev/jbang/issues/2704) via [#2709](https://github.com/jbangdev/jbang/pull/2709), [#2609](https://github.com/jbangdev/jbang/issues/2609) via [#2613](https://github.com/jbangdev/jbang/pull/2613)/[#2717](https://github.com/jbangdev/jbang/pull/2717))
+- 339 open.
+- [ ] [#2609](https://github.com/jbangdev/jbang/issues/2609) closes with [#2717](https://github.com/jbangdev/jbang/pull/2717)
+- [ ] [#2548](https://github.com/jbangdev/jbang/issues/2548) depends on [#2598](https://github.com/jbangdev/jbang/pull/2598)
+- [ ] [#2573](https://github.com/jbangdev/jbang/issues/2573) relative symlinks: still open after [#2620](https://github.com/jbangdev/jbang/pull/2620) (JDK links are made by devkitman `FileUtils.createLink`) → fix in devkitman, then jbang delegates
+- [ ] Sweep for other issues fixed by v0.144.0 PRs
 - [ ] Later: bulk-triage 2020–21 issues (stale bot or a manual sweep)
 
-## Phase 6 — release
+## Phase 6 — release v0.145.0
 
-- [ ] main CI green (incl. new latest/EA JDK jobs)
-- [ ] remove `#2718` httpclient constraint once devkitman with #116 is released (ideally before release)
+- [ ] devkitman bump landed, httpclient5 constraint gone
+- [ ] main CI green
 - [ ] smoke test early-access build
 - [ ] release notes from merged PRs
 - [ ] tag + release (tag-and-release workflow)
